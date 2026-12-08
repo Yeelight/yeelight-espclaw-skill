@@ -1,25 +1,16 @@
 ---
-name: yeelight-smart-home
-description: >
-  Control and manage a Yeelight Pro smart home from ESP-Claw: homes, rooms,
-  areas, devices, groups, scenes, automations, gateways, lighting control,
-  product knowledge and diagnostics. Requires one-time Yeelight account
-  binding via QR code and HTTP access to *.yeelight.com.
-author: Yeelight
-metadata:
-  cap_groups:
-    - cap_lua
-    - cap_http_request
-  category:
-    - utility
-    - network
-  peripherals:
-    - display
-  tags:
-    - yeelight
-    - smart-home
-    - lighting
-    - scene
+{
+  "name": "yeelight-smart-home",
+  "description": "Control and manage a Yeelight Pro smart home from ESP-Claw: homes, rooms, areas, devices, groups, scenes, automations, gateways, lighting control, product knowledge and diagnostics. Requires one-time Yeelight account binding via QR code and HTTP access to *.yeelight.com.",
+  "author": "Yeelight",
+  "metadata":
+    {
+      "cap_groups": ["cap_lua", "cap_http_request"],
+      "category": ["utility", "network"],
+      "peripherals": ["display"],
+      "tags": ["yeelight", "smart-home", "lighting", "scene"]
+    }
+}
 ---
 
 # Yeelight Smart Home (ESP-Claw)

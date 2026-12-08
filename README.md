@@ -43,8 +43,8 @@ lua tests/run.lua
 # 生成 assets/intent-map.json（以 router.lua 为唯一事实来源）
 lua tools/gen_intent_map.lua
 
-# Skills Lab 校验（克隆 esp-claw-skills-lab 后）
-pnpm validate-packages
+# Skills Lab 校验（克隆 esp-claw-skills-lab 并 pnpm install 后）
+npx tsx scripts/validate-skills.ts <本仓库>/skills
 ```
 
 ## 安全要点

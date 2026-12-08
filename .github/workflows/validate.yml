@@ -30,7 +30,17 @@ jobs:
             size=$(stat -c%s "$f")
             if [ "$size" -gt 65536 ]; then echo "too large ($size bytes): $f"; exit 1; fi
           done
-      - name: Check SKILL.md frontmatter
+      - name: Check SKILL.md frontmatter (JSON, official format)
         run: |
           head -1 skills/yeelight-smart-home/SKILL.md | grep -q '^---$'
-          grep -q '^name: yeelight-smart-home$' skills/yeelight-smart-home/SKILL.md
+          python3 - <<'PY'
+          import re, json
+          src = open('skills/yeelight-smart-home/SKILL.md').read()
+          m = re.match(r'^---\n(.*?)\n---\n', src, re.S)
+          assert m, 'frontmatter block missing'
+          fm = json.loads(m.group(1))
+          assert fm['name'] == 'yeelight-smart-home'
+          assert 'cap_lua' in fm['metadata']['cap_groups']
+          assert 'cap_http_request' in fm['metadata']['cap_groups']
+          print('frontmatter OK')
+          PY
